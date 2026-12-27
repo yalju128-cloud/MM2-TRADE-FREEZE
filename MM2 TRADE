@@ -1,0 +1,61 @@
+-- MM2 Trade GUI (LocalScript)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MM2TradeGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(260, 190)
+main.Position = UDim2.new(0.5, -130, 0.5, -95)
+main.BackgroundColor3 = Color3.fromRGB(22, 23, 32)
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(110, 70, 255)
+stroke.Thickness = 2
+stroke.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 45)
+title.BackgroundTransparency = 1
+title.Text = "MM2 | TRADE PANEL"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 17
+title.Parent = main
+
+local function createButton(text, y, color, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -30, 0, 45)
+    button.Position = UDim2.fromOffset(15, y)
+    button.BackgroundColor3 = color
+    button.Text = text
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 14
+    button.Parent = main
+
+    Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
+
+    button.MouseButton1Click:Connect(callback)
+end
+
+local frozen = false
+
+createButton("FREEZE TRADE", 55, Color3.fromRGB(65, 100, 220), function()
+    frozen = not frozen
+    print("Local demo: Freeze Trade =", frozen)
+end)
+
+createButton("FORCE ACCEPT", 110, Color3.fromRGB(40, 170, 110), function()
+    print("Local demo: Force Accept clicked")
+end)
+
+-- Dragging
+main.Active = true
+main.Draggable = true
