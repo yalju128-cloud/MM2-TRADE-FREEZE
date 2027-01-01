@@ -1,5 +1,5 @@
 
--- FROST MM2 V5 | COMPACT PREMIUM
+-- FROST MM2 V5.1 | PREMIUM POP-UP
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -23,6 +23,7 @@ main.Name = "MainFrame"
 main.Size = UDim2.fromOffset(320,230)
 main.Position = UDim2.new(.5,-160,.5,-115)
 main.BackgroundColor3 = mainColor
+main.BackgroundTransparency = 1
 main.Active = true
 main.Draggable = true
 main.ZIndex = 100
@@ -30,9 +31,14 @@ main.Parent = gui
 
 Instance.new("UICorner",main).CornerRadius = UDim.new(0,17)
 
+local popupScale = Instance.new("UIScale")
+popupScale.Scale = 0.05
+popupScale.Parent = main
+
 local border = Instance.new("UIStroke",main)
 border.Color = Color3.fromRGB(255,30,65)
 border.Thickness = 2
+border.Transparency = 1
 
 -- LABEL FUNCTION
 local function createLabel(name,size,pos,text,color,textSize,font)
@@ -65,7 +71,7 @@ createLabel(
     "Subtitle",
     UDim2.new(1,0,0,20),
     UDim2.fromOffset(0,39),
-    "PREMIUM EDITION  •  V5.0",
+    "PREMIUM EDITION  •  V5.1",
     Color3.fromRGB(190,100,210),
     10,
     Enum.Font.GothamBold
@@ -261,4 +267,33 @@ task.spawn(function()
     end
 end)
 
-print("FROST MM2 V5 READY")
+-- PREMIUM POP-UP OPENING
+task.spawn(function()
+    local popIn = TweenService:Create(
+        popupScale,
+        TweenInfo.new(
+            0.55,
+            Enum.EasingStyle.Back,
+            Enum.EasingDirection.Out
+        ),
+        {Scale = 1}
+    )
+
+    local fadeIn = TweenService:Create(
+        main,
+        TweenInfo.new(0.35),
+        {BackgroundTransparency = 0}
+    )
+
+    local borderIn = TweenService:Create(
+        border,
+        TweenInfo.new(0.5),
+        {Transparency = 0}
+    )
+
+    popIn:Play()
+    fadeIn:Play()
+    borderIn:Play()
+end)
+
+print("FROST MM2 V5.1 READY")
