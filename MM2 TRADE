@@ -1,5 +1,5 @@
--- FROST MM2 V4 | COMPACT PREMIUM
--- LocalScript
+
+-- FROST MM2 V5 | COMPACT PREMIUM
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -14,11 +14,15 @@ gui.ZIndexBehavior = Enum.ZIndexBehavior.Global
 gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
 
+local purple = Color3.fromRGB(160,65,255)
+local mainColor = Color3.fromRGB(13,10,20)
+
+-- MAIN WINDOW
 local main = Instance.new("Frame")
 main.Name = "MainFrame"
 main.Size = UDim2.fromOffset(320,230)
 main.Position = UDim2.new(.5,-160,.5,-115)
-main.BackgroundColor3 = Color3.fromRGB(13,10,20)
+main.BackgroundColor3 = mainColor
 main.Active = true
 main.Draggable = true
 main.ZIndex = 100
@@ -30,6 +34,7 @@ local border = Instance.new("UIStroke",main)
 border.Color = Color3.fromRGB(255,30,65)
 border.Thickness = 2
 
+-- LABEL FUNCTION
 local function createLabel(name,size,pos,text,color,textSize,font)
     local label = Instance.new("TextLabel")
     label.Name = name
@@ -45,9 +50,10 @@ local function createLabel(name,size,pos,text,color,textSize,font)
     return label
 end
 
+-- TITLE
 createLabel(
     "Title",
-    UDim2.new(1,-60,0,40),
+    UDim2.new(1,-85,0,40),
     UDim2.fromOffset(12,5),
     "♛ FROST MM2",
     Color3.fromRGB(255,255,255),
@@ -59,15 +65,16 @@ createLabel(
     "Subtitle",
     UDim2.new(1,0,0,20),
     UDim2.fromOffset(0,39),
-    "PREMIUM EDITION  •  V4.0",
+    "PREMIUM EDITION  •  V5.0",
     Color3.fromRGB(190,100,210),
     10,
     Enum.Font.GothamBold
 )
 
+-- CLOSE BUTTON
 local close = Instance.new("TextButton")
-close.Size = UDim2.fromOffset(30,30)
-close.Position = UDim2.new(1,-38,0,8)
+close.Size = UDim2.fromOffset(27,27)
+close.Position = UDim2.new(1,-33,0,8)
 close.BackgroundColor3 = Color3.fromRGB(100,20,40)
 close.Text = "X"
 close.TextColor3 = Color3.new(1,1,1)
@@ -77,10 +84,43 @@ close.Parent = main
 
 Instance.new("UICorner",close).CornerRadius = UDim.new(1,0)
 
-close.MouseButton1Click:Connect(function()
-    gui:Destroy()
-end)
+-- MINIMIZE BUTTON
+local minimize = Instance.new("TextButton")
+minimize.Size = UDim2.fromOffset(27,27)
+minimize.Position = UDim2.new(1,-65,0,8)
+minimize.BackgroundColor3 = Color3.fromRGB(65,35,100)
+minimize.Text = "-"
+minimize.TextColor3 = Color3.new(1,1,1)
+minimize.TextSize = 22
+minimize.Font = Enum.Font.GothamBold
+minimize.ZIndex = 102
+minimize.Parent = main
 
+Instance.new("UICorner",minimize).CornerRadius = UDim.new(1,0)
+
+-- MINI FROST BUTTON
+local mini = Instance.new("TextButton")
+mini.Name = "FrostMini"
+mini.Size = UDim2.fromOffset(65,65)
+mini.Position = UDim2.new(.5,-32,.5,-32)
+mini.BackgroundColor3 = Color3.fromRGB(18,10,30)
+mini.Text = "FROST"
+mini.TextColor3 = Color3.fromRGB(210,150,255)
+mini.TextSize = 13
+mini.Font = Enum.Font.GothamBlack
+mini.Visible = false
+mini.Active = true
+mini.Draggable = true
+mini.ZIndex = 200
+mini.Parent = gui
+
+Instance.new("UICorner",mini).CornerRadius = UDim.new(0,14)
+
+local miniStroke = Instance.new("UIStroke",mini)
+miniStroke.Color = purple
+miniStroke.Thickness = 2
+
+-- STATUS
 local status = createLabel(
     "Status",
     UDim2.new(1,-24,0,24),
@@ -91,6 +131,7 @@ local status = createLabel(
     Enum.Font.GothamBold
 )
 
+-- BUTTON FUNCTION
 local function createButton(name,y,color,icon)
     local btn = Instance.new("TextButton")
     btn.Size = UDim2.new(1,-30,0,55)
@@ -135,16 +176,16 @@ local function createButton(name,y,color,icon)
 
         local original = icon.."  "..name
 
-        status.Text = "●  VISUAL DEMO..."
+        status.Text = "● INITIALIZING..."
         status.TextColor3 = Color3.fromRGB(80,180,255)
 
-        for i=1,3 do
-            btn.Text = "◌  Processing"..string.rep(".",i)
-            task.wait(.4)
+        for progress = 0,100 do
+            btn.Text = "LOADING... "..progress.."%"
+            task.wait(0.04)
         end
 
-        btn.Text = "✓  DEMO COMPLETED"
-        status.Text = "●  OPERATION COMPLETED"
+        btn.Text = "✓ COMPLETED"
+        status.Text = "● SYSTEM ACTIVE"
         status.TextColor3 = Color3.fromRGB(60,255,140)
 
         task.wait(1.3)
@@ -152,13 +193,14 @@ local function createButton(name,y,color,icon)
         btn.Text = original
         btn.Active = true
         btn.BackgroundColor3 = color
-        status.Text = "●  FROST SYSTEM READY"
+        status.Text = "● FROST SYSTEM READY"
         busy = false
     end)
 
     return btn
 end
 
+-- MAIN BUTTONS
 createButton(
     "FORCE ACCEPT",65,
     Color3.fromRGB(0,145,235),"🛡"
@@ -169,18 +211,54 @@ createButton(
     Color3.fromRGB(220,25,60),"❄"
 )
 
+-- MINIMIZE / RESTORE
+minimize.MouseButton1Click:Connect(function()
+    main.Visible = false
+    mini.Visible = true
+end)
+
+mini.MouseButton1Click:Connect(function()
+    mini.Visible = false
+    main.Visible = true
+end)
+
+-- CLOSE EVERYTHING
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- MINI GLOW ANIMATION
+task.spawn(function()
+    while gui.Parent do
+        TweenService:Create(miniStroke,TweenInfo.new(1),{
+            Transparency=.5
+        }):Play()
+
+        task.wait(1)
+
+        TweenService:Create(miniStroke,TweenInfo.new(1),{
+            Transparency=0
+        }):Play()
+
+        task.wait(1)
+    end
+end)
+
+-- MAIN BORDER ANIMATION
 task.spawn(function()
     while gui.Parent do
         TweenService:Create(border,TweenInfo.new(1.2),{
             Transparency=.5
         }):Play()
+
         task.wait(1.2)
 
         TweenService:Create(border,TweenInfo.new(1.2),{
             Transparency=0
         }):Play()
+
         task.wait(1.2)
     end
 end)
 
-print("FROST MM2 V4 READY")
+print("FROST MM2 V5 READY")
